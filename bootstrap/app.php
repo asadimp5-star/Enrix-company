@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         'Languege'  => App\Http\Middleware\Languege::class,
         'Admin'  => App\Http\Middleware\Admin::class,
         'Guest'  => App\Http\Middleware\Guest::class,
+        'HTTPSProtocol' => App\Http\Middleware\HTTPSProtocol::class
         ]);
         $middleware->append(App\Http\Middleware\Languege::class);
     })
