@@ -26,7 +26,7 @@
 
     @endif
 <div data-dc-tpl="13" class="contactForm">
-<form action="{{ route('admin.message.create') }}" method="post">
+<form action="{{ route('message.create') }}" method="post">
        @csrf
 <div data-dc-tpl="14" class="contactFormItem">
 <div data-dc-tpl="15" class="contactFormItem1">

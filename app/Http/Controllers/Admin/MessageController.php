@@ -20,12 +20,7 @@ class MessageController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create($local,MessageRequest $request)
-    {
-        $data = $request->validated();
-        Message::create($data);
-        return back()->with('success','Your message was successfully received.');
-    }
+    
 
     /**
      * Store a newly created resource in storage.

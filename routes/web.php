@@ -26,7 +26,6 @@ Route::prefix('{local}')->where(['local'=>'en|nl'])->group(function(){
 Route::prefix('admin')->middleware(['Admin'])->group(function(){
     Route::get('/',[IndexController::class,'index'])->name('/admin');
     Route::post('/show-message/{id}',[MessageController::class,'show'])->name('admin.comment.show');
-    Route::post('/message',[MessageController::class,'create'])->name('admin.message.create');
     Route::delete('/delet/{id}',[MessageController::class,'destroy'])->name('admin.message.destroy');
 
 
@@ -159,6 +158,7 @@ Route::get('/for-partners',[HomeController::class,'partners'])->name('partners')
 Route::get('/about',[HomeController::class,'about'])->name('about');
 Route::get('/resorces',[HomeController::class,'resorces'])->name('resorces');
 Route::get('/contact',[HomeController::class,'contact'])->name('contact');
+Route::post('/message',[HomeController::class,'create'])->name('message.create');
 Route::get('/article/{slug}',[HomeController::class,'article'])->name('article');
 Route::middleware('Guest')->group(function(){
 // Route::get('/registering',[AuthenticController::class,'register'])->name('registering');

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Client;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\MessageRequest;
 use App\Models\About;
 use App\Models\AboutBlock;
 use App\Models\Customer;
@@ -10,6 +11,7 @@ use App\Models\Faq;
 use App\Models\Grant;
 use App\Models\Home;
 use App\Models\HomeBlock;
+use App\Models\Message;
 use App\Models\Partner;
 use App\Models\PartnerBlock;
 use App\Models\Post;
@@ -135,5 +137,12 @@ class HomeController extends Controller
             $hero?->image1 ? asset('storage/postsImg/'.$hero->image1) : null
         );
         return view('front-client.article',compact('articls','seo'));
+    }
+
+    public function create($local,MessageRequest $request)
+    {
+        $data = $request->validated();
+        Message::create($data);
+        return back()->with('success','Your message was successfully received.');
     }
 }
